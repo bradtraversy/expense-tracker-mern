@@ -25,9 +25,9 @@ exports.getTransactions = async (req, res, next) => {
 // @access  Public
 exports.addTransaction = async (req, res, next) => {
   try {
-    const { text, amount } = req.body;
+    const { text, amount, category} = req.body;
 
-    const transaction = await Transaction.create(req.body);
+    const transaction = await Transaction.create({text, amount, category});
   
     return res.status(201).json({
       success: true,
@@ -64,7 +64,7 @@ exports.deleteTransaction = async (req, res, next) => {
       });
     }
 
-    await transaction.remove();
+    await transaction.deleteOne();
 
     return res.status(200).json({
       success: true,
